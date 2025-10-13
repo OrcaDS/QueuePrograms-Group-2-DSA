@@ -29,30 +29,35 @@ void isEmpty(Queue *q) {
 
 // Enqueue function 
 void enqueue(Queue *q, int value) {
-    if (q->rear == SIZE - 1) {
+    if (q->rear == SIZE - 1) { // Is rear at the last index of the array? (SIZE-1 = 4) 
         printf("Queue is full! Cannot enqueue %d\n", value);
-        return;
+        return; 
     }
-    if (q->front == -1) {
-        q->front = 0; // First element
+
+
+    if (q->front == -1) { // Is the queue currently empty? (front = -1)
+        q->front = 0;  // set front to 0 (first element)
     }
-    q->rear++;
-    q->items[q->rear] = value;
+
+    q->rear++;  // move rear forward (adds up overtime while front stays)
+    q->items[q->rear] = value;  // place the new value at the rear index
     printf("%d enqueued to the queue.\n", value);
 }
 
+
 // Dequeue function
 int dequeue(Queue *q) {
-    if (q->front == -1 || q->front > q->rear) {
-        printf("Queue is empty! Cannot dequeue.\n");
-        return -1;
+    if (q->front == -1 || q->front > q->rear) { // if queue is empty 
+        printf("Queue is empty! Cannot dequeue.\n"); 
+        return -1; // end the function
     }
-    int value = q->items[q->front];
-    q->front++;
-    if (q->front > q->rear) {  // reset if queue becomes empty
-        q->front = q->rear = -1;
+    int value = q->items[q->front]; // if queue is empty
+    q->front++; // move front forward after removing the element
+    
+    if (q->front > q->rear) {  // if front has moved past rear, queue is now empty,
+        q->front = q->rear = -1; // reset both the front and rears ( to index -1)
     }
-    return value;
+    return value; //return the value dequeued
 }
 
 // Peek operation function
@@ -66,17 +71,18 @@ int peek(Queue *q) {
 
 // Display Queue with empty slots as X
 void display(Queue *q) {
-    printf("Current Queue: ");
-    for (int i = 0; i < SIZE; i++) {
-        if (q->front == -1 || i < q->front || i > q->rear) {
-            printf("X");
+    printf("Current Queue: "); // print heading
+    for (int i = 0; i < SIZE; i++) { // loop through all indices of the array
+        if (q->front == -1 || i < q->front || i > q->rear) { // check if index is outside the current queue
+            printf("X"); // print X for empty slots
         } else {
-            printf("%d", q->items[i]);
+            printf("%d", q->items[i]); // print actual queue element
         }
-        if (i < SIZE - 1) printf(", ");
+        if (i < SIZE - 1) printf(", "); // add comma between elements
     }
-    printf("\n");
+    printf("\n"); // move to next line after printing queue
 }
+
 
 int main() {
     Queue q;

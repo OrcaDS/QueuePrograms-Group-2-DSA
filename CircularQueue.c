@@ -32,34 +32,35 @@ void isEmpty(Queue *q) {
 
 // Enqueue function 
 void enqueue(Queue *q, int value) {
-    if ((q->rear + 1) % SIZE == q->front) {  // circular full check
-        printf("Queue is full! Cannot enqueue %d\n", value);
-        return;
+    if ((q->rear + 1) % SIZE == q->front) {  // check if queue is full (circularly)
+        printf("Queue is full! Cannot enqueue %d\n", value);  // print message if full
+        return;  // exit function, cannot insert
     }
-    if (q->front == -1) { // first element
-        q->front = 0;
-        q->rear = 0;
+    if (q->front == -1) { // check if queue is empty (first element)
+        q->front = 0; // set front to 0
+        q->rear = 0;  // set rear to 0
     } else {
-        q->rear = (q->rear + 1) % SIZE;
+        q->rear = (q->rear + 1) % SIZE; // move rear forward circularly
     }
-    q->items[q->rear] = value;
-    printf("%d enqueued to the queue.\n", value);
+    q->items[q->rear] = value; // insert value at rear
+    printf("%d enqueued to the queue.\n", value); // confirm insertion
 }
 
-// Dequeue functioon
+// Dequeue function
 int dequeue(Queue *q) {
-    if (q->front == -1) {  // empty check
-        printf("Queue is empty! Cannot dequeue.\n");
-        return -1;
+    if (q->front == -1) {  // check if queue is empty
+        printf("Queue is empty! Cannot dequeue.\n"); // print message if empty
+        return -1; // return -1 to indicate failure
     }
-    int value = q->items[q->front];
-    if (q->front == q->rear) { // only one element left
-        q->front = q->rear = -1;
+    int value = q->items[q->front]; // take value at front
+    if (q->front == q->rear) { // check if only one element left
+        q->front = q->rear = -1; // reset queue to empty
     } else {
-        q->front = (q->front + 1) % SIZE;
+        q->front = (q->front + 1) % SIZE; // move front forward circularly
     }
-    return value;
+    return value; // return dequeued value
 }
+
 
 // Peek operation function
 int peek(Queue *q) {
@@ -72,20 +73,20 @@ int peek(Queue *q) {
 
 // Display Queue
 void display(Queue *q) {
-    printf("Current Queue: ");
-    for (int i = 0; i < SIZE; i++) {
-        if (q->front == -1) { // empty queue
-            printf("X");
-        } else if ((q->front <= q->rear && i >= q->front && i <= q->rear) || 
-                   (q->front > q->rear && (i >= q->front || i <= q->rear))) {
-            printf("%d", q->items[i]);
+    printf("Current Queue: "); // print heading
+    for (int i = 0; i < SIZE; i++) { // loop through all indices of the array
+        if (q->front == -1) { // check if queue is empty
+            printf("X"); // print X for empty slots
+        } else if ((q->front <= q->rear && i >= q->front && i <= q->rear) ||  // normal case: front <= rear
+                   (q->front > q->rear && (i >= q->front || i <= q->rear))) { // wrapped around case: front > rear
+            printf("%d", q->items[i]); // print actual queue element
         } else {
-            printf("X");
+            printf("X"); // print X for empty slots outside queue
         }
 
-        if (i < SIZE - 1) printf(", ");
+        if (i < SIZE - 1) printf(", "); // add comma between elements
     }
-    printf("\n");
+    printf("\n"); // move to next line after printing queue
 }
 
 
